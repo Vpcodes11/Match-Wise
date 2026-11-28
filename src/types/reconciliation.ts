@@ -1,4 +1,4 @@
-export type CurrencyCode = 'USD' | 'EUR' | 'GBP' | 'CAD' | 'AUD';
+export type CurrencyCode = string;
 export type UnitOfMeasure = 'EA' | 'UNIT' | 'BOX' | 'CASE' | 'KG' | string;
 
 export interface ToleranceSettings {
@@ -40,7 +40,7 @@ export interface SupplierInvoiceLine extends DocumentLine {
 export type ExceptionCategory = 
   | 'INVOICE_EXCEEDS_RECEIVED_QTY' | 'INVOICE_EXCEEDS_ORDERED_QTY'
   | 'SHORT_DELIVERY' | 'MISSING_GOODS_RECEIPT' | 'INVOICE_PRICE_EXCEEDS_PO_PRICE'
-  | 'DUPLICATE_INVOICE' | 'UNKNOWN_INVOICE_PRODUCT' | 'UNMATCHED_PO_LINE';
+  | 'DUPLICATE_INVOICE' | 'UNKNOWN_INVOICE_PRODUCT' | 'UNMATCHED_PO_LINE' | 'TAX_VARIANCE';
 
 export interface ReconciliationException {
   exceptionId: string;
@@ -56,6 +56,7 @@ export interface ReconciliationException {
 
 export interface ThreeWayComparisonLine {
   comparisonId: string;
+  poReference: string;
   productKey: string;
   description: string;
   orderedQuantity: number;       // A
